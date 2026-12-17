@@ -1,84 +1,39 @@
-# Dynamic Website Scraper
+# Kaggle dataset selector
 
-A Python-based web scraping tool that collects useful information from websites and exports the results to an Excel file.
+I wanted to compare bank churn datasets without opening every search result and copying file details into a spreadsheet. I built a Python tool that turns a Kaggle search into an Excel shortlist.
 
-The project was originally built to compare Kaggle datasets quickly, but it can be adapted for many other websites with only minor changes.
+**[See the spreadsheet](Screenshots/Excel%20Output.png)** · [Download the example workbook](output/kaggle_dataset_selector.xlsx) · [Read the Python code](agent.py)
 
-## Features
+## From a search to a shortlist
 
-* Read URLs or search keywords from an input file
-* Visit each webpage automatically
-* Extract useful page information
-* Export everything into a structured Excel spreadsheet
-* Continue running even if one page fails
-* Works on both macOS and Windows
+The [example search](Screenshots/Search%20Page%20Bank%20Customer%20Churn%20Dataset.png) produced a workbook with **20 results**. I can compare sources, inspect available column names and check licence details before choosing a dataset.
 
-## Project Structure
+![An Excel sheet comparing the titles, sources, dates, downloads and fields of candidate churn datasets.](Screenshots/Excel%20Output.png)
 
-```
-Dynamic-Website-Scrapper/
-│
-├── agent.py
-├── requirements.txt
-├── urls.txt
-├── output/
-├── Screenshots/
-└── README.md
-```
+1. **Collect results.** Playwright reads the visible Kaggle search results. The Kaggle API provides additional metadata when available and can supply results if the page returns none.
+2. **Check suitability.** The tool looks for useful fields, licence information and other signals. With dataset downloads enabled, it can inspect file headers and suggest a possible target column.
+3. **Export to Excel.** Each row includes the source link, available metadata, a fit score and notes about missing information.
 
-## Installation
+The score is a sorting aid. A dataset with complete metadata can still have unsuitable labels or licensing restrictions. I check the source before using it.
 
-Clone the repository.
+<details>
+<summary><strong>Run a search locally</strong></summary>
 
-Create a virtual environment.
-
-**macOS**
+From the repository root, use a Python virtual environment and run the following commands.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+python agent.py --query "Bank Customer Churn Dataset" --max 10 --no-download
 ```
 
-**Windows**
+This example requests up to ten results and skips dataset downloads. The script writes to `output/kaggle_dataset_selector.xlsx`, replacing the example workbook in your local copy. Save a copy first if you need the original.
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-```
+- Use `--url` for a Kaggle search URL. Without command-line input, the script reads the first non-comment entry in [urls.txt](urls.txt).
+- For richer metadata, configure Kaggle API credentials locally. Keep credentials outside the repository.
+- Remove `--no-download` only when you want the tool to inspect available dataset files. Results depend on Kaggle access and the current search page.
+- If a search fails, check the metadata notes in the workbook. A file can contain an error row instead of results.
 
-Install the required packages.
+</details>
 
-```bash
-pip install -r requirements.txt
-```
-
-## How to Use
-
-1. Open `urls.txt`.
-2. Add one website URL (or multiple URLs, one per line).
-3. Save the file.
-4. Run:
-
-```bash
-python agent.py
-```
-
-When the scraping is finished, the Excel file will be generated inside the `output` folder.
-
-## Notes
-
-* The scraper is designed for publicly accessible pages.
-* Some websites use anti-bot protection or require authentication. In those cases, additional handling may be required.
-* The scraper is modular, making it easy to customize for different websites.
-
-## Example Output
-
-The `Screenshots` folder contains example search pages and the generated Excel output.
-
-## Future Improvements
-
-* Search using keywords instead of URLs
-* Automatic website structure detection
-* Support for additional website layouts
-* More export formats (CSV, JSON)
-
+[See my bank churn analysis](https://github.com/aymanazad600/bank-customer-churn-risk-analysis) · [More projects by Ayman Azad](https://github.com/aymanazad600)
