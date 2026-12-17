@@ -1,20 +1,31 @@
 # Kaggle dataset selector
 
-I wanted to compare bank churn datasets without opening every search result and copying file details into a spreadsheet. I built a Python tool that turns a Kaggle search into an Excel shortlist.
+**Two bank churn datasets scored 9 out of 10. One used `churn` for the outcome. The other used `Exited`.** I built a Python tool that brings the file structure, source and possible target column into one Excel workbook so I can compare datasets before writing an analysis.
 
-**[See the spreadsheet](Screenshots/Excel%20Output.png)** · [Download the example workbook](output/kaggle_dataset_selector.xlsx) · [Read the Python code](agent.py)
+[Example workbook](output/kaggle_dataset_selector.xlsx) · [Python source](agent.py)
 
-## From a search to a shortlist
+## The search
 
-The [example search](Screenshots/Search%20Page%20Bank%20Customer%20Churn%20Dataset.png) produced a workbook with **20 results**. I can compare sources, inspect available column names and check licence details before choosing a dataset.
+Several results for “Bank Customer Churn Dataset” shared the same title. A title alone gave me no way to tell whether my analysis could use the same columns.
 
-![An Excel sheet comparing the titles, sources, dates, downloads and fields of candidate churn datasets.](Screenshots/Excel%20Output.png)
+![Kaggle results for bank customer churn, with similar dataset titles from different authors.](Screenshots/Search%20Page%20Bank%20Customer%20Churn%20Dataset.png)
 
-1. **Collect results.** Playwright reads the visible Kaggle search results. The Kaggle API provides additional metadata when available and can supply results if the page returns none.
-2. **Check suitability.** The tool looks for useful fields, licence information and other signals. With dataset downloads enabled, it can inspect file headers and suggest a possible target column.
-3. **Export to Excel.** Each row includes the source link, available metadata, a fit score and notes about missing information.
+*Figure 1. The search page identifies authors and download counts. The file headers answer a different question.*
 
-The score is a sorting aid. A dataset with complete metadata can still have unsuitable labels or licensing restrictions. I check the source before using it.
+## The comparison
+
+Playwright reads the visible results. The Kaggle API fills in available metadata and can supply results if the page returns none. With downloads enabled, the tool checks file headers and suggests a target column.
+
+![Excel output showing candidate datasets, links, authors, download counts and column names.](Screenshots/Excel%20Output.png)
+
+*Figure 2. The saved workbook contains 20 results. The table below compares the first two entries.*
+
+| Source | Columns | Suggested target | Fit score |
+| :--- | ---: | :--- | ---: |
+| Gaurav Topre | 12 | `churn` | 9/10 |
+| Saurabh Badole | 14 | `Exited` | 9/10 |
+
+The tied scores put both files on the shortlist. The headers showed where my import code would need to change. I still check the source documentation to confirm what each label means and whether the licence permits the intended use.
 
 <details>
 <summary><strong>Run a search locally</strong></summary>
@@ -33,7 +44,6 @@ This example requests up to ten results and skips dataset downloads. The script 
 - For richer metadata, configure Kaggle API credentials locally. Keep credentials outside the repository.
 - Remove `--no-download` only when you want the tool to inspect available dataset files. Results depend on Kaggle access and the current search page.
 - If a search fails, check the metadata notes in the workbook. A file can contain an error row instead of results.
-
 </details>
 
-[See my bank churn analysis](https://github.com/aymanazad600/bank-customer-churn-risk-analysis) · [More projects by Ayman Azad](https://github.com/aymanazad600)
+[Bank churn analysis](https://github.com/aymanazad600/bank-customer-churn-risk-analysis) · [Ayman Azad · All projects](https://github.com/aymanazad600)
