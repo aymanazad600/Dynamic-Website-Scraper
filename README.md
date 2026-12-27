@@ -1,21 +1,28 @@
-# Dataset selector and supplier quote review
+# Supplier quotes and data privacy
 
-**Can you get a $658 order under a $650 budget?**
+**Can you turn a $658 order into a $623 order by paying more for paper?**
 
-Pick suppliers for a fictional order, then see how a colleague can check the prices without seeing supplier names.
+Try the three demos below. A quote is a supplier’s offer to sell goods at a given price. All names, prices and orders are made up. No sign-in or uploads.
 
-| Try a demo | What you’ll learn |
-| :--- | :--- |
-| **[Compare supplier quotes](https://aymanazad600.github.io/Dynamic-Website-Scraper/supplier/)** | Change the deadline and budget. See when a higher unit price saves money on shipping. |
-| **[Mask a confidential quote](https://aymanazad600.github.io/Dynamic-Website-Scraper/masking/)** | Compare the original and coded copies. See which details disappear and which numbers stay visible. |
+[![Try demo quotes. Compare prices and delivery fees for paper, tape and labels.](Screenshots/demo-supplier.png)](https://aymanazad600.github.io/Dynamic-Website-Scraper/supplier/)
 
-Choose office supplies, a café opening or a warehouse restock. All examples are fictional. **No sign-in or uploads.**
+[![Try quote masking. Compare a buyer’s original quote with the coded copy a colleague sees.](Screenshots/demo-masking.png)](https://aymanazad600.github.io/Dynamic-Website-Scraper/masking/)
+
+[![Try the data demo. Encrypt a copy of 10,000 fictional orders, mask records and estimate delivery delays locally.](Screenshots/demo-privacy.png)](https://aymanazad600.github.io/Dynamic-Website-Scraper/privacy/)
 
 [Request a private trial](https://www.linkedin.com/in/ayman-azad-analytics/) · [Compare Kaggle datasets](https://aymanazad600.github.io/Dynamic-Website-Scraper/)
 
+## How the privacy demo works
+
+1. **Encrypt a copy.** Lock 10,000 orders in your browser. Unlock them with a temporary key and verify every row.
+2. **Mask the records.** Replace supplier and product names with codes. Remove eight fields, including prices, emails and addresses.
+3. **Estimate a delay.** A local model uses only the deadline, route length and stock level to make a prediction. Historical delivery outcomes help it learn.
+
+The model uses readable inputs on your device. It sends no order data to an outside AI service. Masked records can still reveal patterns, so share only what a reviewer needs.
+
 ## For purchasing teams
 
-The private pilot compares a combined CSV of supplier quotes. It flags unavailable items, checks minimum quantities and adds shipping once per supplier. Buyers can review the proposed order and export the figures before approving a purchase.
+The private pilot compares prices from a spreadsheet saved as a CSV file. It checks stock, deadlines and minimum quantities, then adds delivery fees once per supplier. The buyer reviews the order before purchasing.
 
 <details>
 <summary><strong>See the solution for five-day delivery</strong></summary>
@@ -32,7 +39,7 @@ The private pilot compares a combined CSV of supplier quotes. It flags unavailab
 
 ### Confidential quotes stay with your team
 
-The private tools run offline in your browser. They use local calculations with **no AI service, account or file upload**. An optional tool replaces supplier and product names with codes and drops extra columns. Prices remain visible. Keep the lookup and exports in approved storage.
+The private quote tool works offline. Its optional masking tool keeps prices visible so buyers can check costs. Store the list that links codes to names separately. Encryption and delay estimates are demonstrations on fictional data only.
 
 **Interested in a trial?** [Message Ayman Azad on LinkedIn](https://www.linkedin.com/in/ayman-azad-analytics/) with your purchasing question. We can start with fictional quotes. Please keep confidential files out of messages and GitHub issues.
 
@@ -83,4 +90,4 @@ The [updated selector](agent.py) checks up to eight files per dataset individual
 
 </details>
 
-[Back to top ↑](#dataset-selector-and-supplier-quote-review) · [All projects](https://github.com/aymanazad600)
+[Back to top ↑](#supplier-quotes-and-data-privacy) · [All projects](https://github.com/aymanazad600)
