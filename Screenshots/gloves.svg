@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" font-family="Segoe UI,Arial,sans-serif">
+<rect width="1000" height="300" fill="#123448"/>
+<g fill="#a6f2d5" font-weight="bold"><text x="32" y="54" font-size="16" letter-spacing="2">03   /   DATA PRIVACY</text>
+<rect x="32" y="210" width="264" height="54" rx="9"/></g>
+<g font-size="34" font-weight="bold" fill="#fff"><text x="32" y="114">We need gloves</text><text x="32" y="156">by Friday.</text></g>
+<text x="54" y="245" font-size="21" font-weight="bold" fill="#123448">Try the delivery demo →</text>
+<rect x="400" y="24" width="575" height="252" fill="white" rx="14"/>
+<g fill="#123448" font-size="21"><text x="432" y="72" font-size="25" font-weight="bold">When should we order?</text>
+<text x="432" y="121">Wednesday</text><text x="940" y="121" text-anchor="end" fill="#a53b0c">About 68 in 100 late</text>
+<rect x="432" y="136" width="508" height="14" rx="5" fill="#e8eff1"/><rect x="432" y="136" width="345" height="14" rx="5" fill="#b7491a"/>
+<text x="432" y="192">Tuesday</text><text x="940" y="192" text-anchor="end" fill="#006858">About 33 in 100 late</text>
+<rect x="432" y="207" width="508" height="14" rx="5" fill="#e8eff1"/><rect x="432" y="207" width="168" height="14" rx="5" fill="#007661"/>
+<text x="432" y="252" font-size="17" fill="#486274">Based on similar fictional deliveries</text></g></svg>
