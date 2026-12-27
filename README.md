@@ -1,63 +1,88 @@
 # Supplier quotes and data privacy
 
-**Can you turn a $658 order into a $623 order by paying more for paper?**
+I built these tools to help purchasing teams **find the lowest total cost for an order** and **control which details colleagues can see**. Buyers can compare prices, check delivery dates and share a copy of a quote without revealing the supplier’s name.
 
-Try the three demos below. A quote is a supplier’s offer to sell goods at a given price. All names, prices and orders are made up. No sign-in or uploads.
+**Select a picture to try a demo.** Each uses fictional data. You don’t need an account or a file.
+
+## 1. Which supplier offers the best deal?
+
+You need paper, tape and labels within five days. Buying each item at the lowest price costs **CAD $658** after shipping. Your budget is **$650**.
+
+Try buying paper from North, the company already delivering your tape. The paper costs more, but you avoid a separate delivery fee.
 
 [![Try demo quotes. Compare prices and delivery fees for paper, tape and labels.](Screenshots/demo-supplier.png)](https://aymanazad600.github.io/Dynamic-Website-Scraper/supplier/)
 
-[![Try quote masking. Compare a buyer’s original quote with the coded copy a colleague sees.](Screenshots/demo-masking.png)](https://aymanazad600.github.io/Dynamic-Website-Scraper/masking/)
-
-[![Try the data demo. Encrypt a copy of 10,000 fictional orders, mask records and estimate delivery delays locally.](Screenshots/demo-privacy.png)](https://aymanazad600.github.io/Dynamic-Website-Scraper/privacy/)
-
-[Request a private trial](https://www.linkedin.com/in/ayman-azad-analytics/) · [Compare Kaggle datasets](https://aymanazad600.github.io/Dynamic-Website-Scraper/)
-
-## How the privacy demo works
-
-1. **Encrypt a copy.** Lock 10,000 orders in your browser. Unlock them with a temporary key and verify every row.
-2. **Mask the records.** Replace supplier and product names with codes. Remove eight fields, including prices, emails and addresses.
-3. **Estimate a delay.** A local model uses only the deadline, route length and stock level to make a prediction. Historical delivery outcomes help it learn.
-
-The model uses readable inputs on your device. It sends no order data to an outside AI service. Masked records can still reveal patterns, so share only what a reviewer needs.
-
-## For purchasing teams
-
-The private pilot compares prices from a spreadsheet saved as a CSV file. It checks stock, deadlines and minimum quantities, then adds delivery fees once per supplier. The buyer reviews the order before purchasing.
-
 <details>
-<summary><strong>See the solution for five-day delivery</strong></summary>
+<summary><strong>See how the order comes in $27 under budget</strong></summary>
 
-| Sample order | Lowest unit prices | Lowest delivered cost |
+| Cost | Cheapest price for each item | Paper and tape from North |
 | :--- | ---: | ---: |
-| Goods | $578 | $598 |
-| Freight | $80 | $25 |
+| Products | $578 | $598 |
+| Delivery | $80 | $25 |
 | **Total** | **$658** | **$623** |
 
-*Illustrative CAD figures for three products and three suppliers. Paying $20 more for goods reduced freight by $55. Actual results depend on the quotes.*
+The paper costs $20 more. Delivery costs $55 less. **You save $35 on this sample order.**
 
 </details>
 
-### Confidential quotes stay with your team
+## 2. What does a colleague need to see?
 
-The private quote tool works offline. Its optional masking tool keeps prices visible so buyers can check costs. Store the list that links codes to names separately. Encryption and delay estimates are demonstrations on fictional data only.
+A colleague needs to check the delivery fees. They need to know which items came from the same supplier, but they don’t need the supplier’s name or email address.
 
-**Interested in a trial?** [Message Ayman Azad on LinkedIn](https://www.linkedin.com/in/ayman-azad-analytics/) with your purchasing question. We can start with fictional quotes. Please keep confidential files out of messages and GitHub issues.
+The tool replaces each supplier’s name with a code. When the same code appears beside paper and tape, your colleague can check that you paid for delivery only once.
 
-## The comparison
+[![Try quote masking. Compare a buyer’s original quote with the coded copy a colleague sees.](Screenshots/demo-masking.png)](https://aymanazad600.github.io/Dynamic-Website-Scraper/masking/)
 
-### How I used the public selector
+*The review copy still shows prices. Keep the list that connects codes to names with the buyer.*
 
-**20 Kaggle datasets. One exact match.** All 20 originally scored 9/10. Only result 19 listed the four field names I needed for my [bank churn analysis](https://github.com/aymanazad600/bank-customer-churn-risk-analysis).
+## 3. Will the gloves arrive on time?
 
-| Search result | Departure field | What I found |
+A warehouse needs gloves in less than three days. The supplier is nearby, but stock is low. **How often did similar orders arrive late?**
+
+Follow one order through a file of 10,000 fictional deliveries. Lock a copy of the file, hide identifying details and try a longer deadline. Each dot in the result represents one delivery out of 100.
+
+[![Try the data demo. Encrypt a copy of 10,000 fictional orders, mask records and estimate delivery delays locally.](Screenshots/demo-privacy.png)](https://aymanazad600.github.io/Dynamic-Website-Scraper/privacy/)
+
+The estimate uses only the time available, travel distance and stock level. Your browser does the calculation without sending order data to an external AI service.
+
+---
+
+## Private trial for purchasing teams
+
+**Do you compare supplier quotes by hand?** Bring one purchasing question to a private walkthrough. We’ll use sample prices to see which suppliers can fill your order on time and what you’d pay after delivery.
+
+The private tool runs offline on your computer. It checks stock, minimum order sizes and delivery dates, then prepares a cost comparison you can review with your team.
+
+**[Request a private trial with Ayman Azad on LinkedIn →](https://www.linkedin.com/in/ayman-azad-analytics/)**
+
+Tell me what you buy and how you compare quotes today. Please leave supplier names, prices and files out of your message.
+
+*The private trial covers quote comparison and masking. File encryption and delivery estimates are separate demonstrations using fictional records.*
+
+---
+
+## Related project · Choosing a dataset on Kaggle
+
+Before comparing prices or building a report, I need to know whether the files contain the right information. I built a Python tool to check column names across datasets and list the results in Excel.
+
+For my [bank customer churn analysis](https://github.com/aymanazad600/bank-customer-churn-risk-analysis), I needed four details about each customer. Did they leave the bank? What was their credit score? How many products did they use? How many complaints did they file?
+
+**Only one of 20 search results listed all four column names.**
+
+[Compare the 20 Kaggle datasets →](https://aymanazad600.github.io/Dynamic-Website-Scraper/#compare)
+
+<details>
+<summary><strong>Which file matched the bank report?</strong></summary>
+
+| Search result | Column showing whether a customer left | What I found |
 | :--- | :--- | :--- |
-| 1 · Gaurav Topre | `churn` | Different names and no complaint count |
+| 1 · Gaurav Topre | `churn` | No complaint count |
 | 2 · Saurabh Badole | `Exited` | Product count present, complaint count missing |
 | 19 · Sandile Desmond Mfazi | `Churn Flag` | All four names matched |
 
-I verified the [source file](https://www.kaggle.com/datasets/sandiledesmondmfazi/bank-customer-churn) against the cleaned bank data. All **115,640 customer IDs** matched on departure status, credit score, product count and complaint count.
+I checked the [original dataset](https://www.kaggle.com/datasets/sandiledesmondmfazi/bank-customer-churn) against the cleaned file used in my bank report. All four values matched for **115,640 customer IDs**.
 
-[Compare the 20 saved results →](https://aymanazad600.github.io/Dynamic-Website-Scraper/#compare)
+</details>
 
 <details>
 <summary><strong>See the original search and Excel output</strong></summary>
