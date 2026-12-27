@@ -1,43 +1,45 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>When should we order the gloves? · Ayman Azad</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>What does the AI see? · Ayman Azad</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f1f6f6;color:#133447;font:17px/1.5 "Segoe UI",Arial,sans-serif}
-main,nav{width:min(820px,92%);margin:auto}header{background:#123448;color:white}
-nav, .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav{padding:16px 0;font-size:15px}a{color:#abefda}main{padding:32px 0}
-h1,h2,p{margin:0 0 12px}h1,h2{line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(30px,4vw,42px)}h2{font-size:24px}
-small{display:block;font-size:13px;letter-spacing:.09em;color:#006959;font-weight:700;text-transform:uppercase;margin-bottom:8px}
-section{background:white;border:1px solid #cddfde;padding:clamp(16px,3vw,28px);border-radius:18px;margin:22px 0}
-button{font:inherit;font-weight:650;border:0;color:white;background:#006858;border-radius:9px;padding:12px 18px;cursor:pointer}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#123047;font:17px/1.48 "Segoe UI",Arial,sans-serif}
+nav,main{width:min(1060px,94%);margin:auto}header{background:#113447;color:white}
+nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:14px 0;font-size:15px}a{color:#a4f4d9}main{padding:30px 0}
+h1,p{margin:0 0 12px}h1{font-size:clamp(30px,4vw,44px);line-height:1.14;letter-spacing:-.04em}
+p{max-width:880px}small{display:block;font-size:13px;letter-spacing:.09em;color:#006959;font-weight:700;text-transform:uppercase;margin-bottom:8px}
+table{width:100%;table-layout:fixed;border-spacing:0;background:white;border:1px solid #cfdee4;border-radius:15px;overflow:hidden;margin-top:22px;font-size:16px}
+th,td{text-align:left;padding:9px 15px;overflow-wrap:anywhere}
+thead th{background:#203d52;color:white;padding-block:15px;font-size:18px}
+thead th:nth-child(3){background:#375b84}thead th:last-child{background:#006957}
+tbody th{font-weight:600;color:#465c6c;background:#f8fafb}tbody td:nth-child(3){background:#f1f6fc}
+tbody td:last-child{background:#e7f7f2;color:#005945;font-weight:650}
+tbody tr+tr>*{border-top:1px solid #dce6ea}tbody td.skip,tbody td:last-child.skip{font-weight:400;color:#556777;font-size:15px}
+.actions{margin:16px 0;justify-content:flex-start}
+button{font:inherit;font-weight:600;color:white;background:#006858;border:0;border-radius:9px;padding:11px 17px;cursor:pointer}
 button:hover{background:#004b40}button:focus-visible,summary:focus-visible{outline:3px solid #b45c19;outline-offset:3px}
-.track{background:#e8eff1;border-radius:5px;margin:6px 0 18px;height:16px;overflow:hidden}.track div{height:100%;background:#b7491a}.early .track div{background:#007661}
-.row strong{color:#a53b0c}.early strong{color:#006858}
-.note{padding:15px 18px;border-radius:10px;background:#e1f6ee;color:#104e43;margin-bottom:14px}
+#result{background:#fff;border-left:5px solid #007663;padding:15px 18px;margin-bottom:18px;border-radius:6px}
 details{border-top:1px solid #cfdddd;padding:14px 0}summary{cursor:pointer;color:#006858;font-weight:650}
 details p{margin:12px 0}code{overflow-wrap:anywhere;display:block;font-size:14px}footer{font-size:14px;color:#486274;padding:14px 0}
-@media(max-width:540px){body{font-size:16px}main{padding:20px 0}.row{gap:2px;display:grid}nav{font-size:14px}button{width:100%}}
+@media(max-width:780px){
+table,thead,tbody{display:block}tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}thead th:first-child{display:none}tbody th{grid-column:1/-1;padding:4px 8px;font-size:13px}td,thead th,tbody td.skip,tbody td:last-child.skip{font-size:14px;padding:7px 6px}tbody tr+tr td{border:none}nav{font-size:14px}main{padding:18px 0}body{font-size:16px}button{width:100%}}
 </style></head><body>
-<header><nav><b>Ayman Azad &nbsp; / &nbsp; Data privacy</b><a href="https://github.com/aymanazad600/Dynamic-Website-Scraper">Back to project</a></nav></header>
+<header><nav><b>Ayman Azad · Data privacy</b><a href="https://github.com/aymanazad600/Dynamic-Website-Scraper">Back to project</a></nav></header>
 <main>
-<small>Fictional example · 10,000 past orders</small>
-<h1>We need gloves by Friday.</h1>
-<p>Our usual supplier is nearby but has few gloves left. If we order on Wednesday, the supplier has two days to deliver. Is that enough time?</p>
-<section>
-<h2>How often were similar deliveries late?</h2>
-<p>We checked past orders from nearby suppliers who were low on stock.</p>
-<div id="wed"></div>
-<div id="comparison" aria-live="polite"></div>
-<button id="try" aria-expanded="false" aria-controls="comparison">What if we order on Tuesday instead?</button>
-</section>
-<h2>What did we need to know?</h2>
-<p>We checked how much time suppliers had, how far they had to travel, how much stock they had and whether the order arrived late. <b>We left out names, addresses and prices.</b></p>
-<details><summary>See one order before and after hiding private details</summary>
-<p><b>Original order</b><br>Maple Bay Supply sold gloves at $84.42 per unit. The delivery address was 1 Sample Road.</p>
-<p><b>Copy for review</b><br><span id="masked"></span>. The supplier was nearby and low on stock. The order was due in under three days and arrived late.</p>
-<p>Codes let a reviewer recognise repeat suppliers and products. The calculation skips even those codes. A coded record can still be recognisable from its details.</p>
+<small>Fictional data · Runs in your browser</small>
+<h1>What does the AI actually see?</h1>
+<p>Can a buyer use AI to spot possible delays while keeping supplier names and prices private?</p>
+<p>Compare the same order below. The buyer keeps the original. A colleague sees codes in place of supplier and product names. <b>The AI gets just three details.</b></p>
+<table aria-label="Three views of the same order">
+<thead><tr><th scope="col">Order detail</th><th scope="col">Original order</th><th scope="col">Masked copy</th><th scope="col">What the AI sees</th></tr></thead>
+<tbody id="views"></tbody></table>
+<div class="actions"><button id="swap">Change supplier and price</button><span>Watch what changes in the AI column.</span></div>
+<div id="result" aria-live="polite"></div>
+<details><summary>What did the AI learn from 10,000 past orders?</summary>
+<p>A small model runs in this browser. For each fictional past order, it learns from the time allowed, distance and stock level, plus the answer to one question — did it arrive late?</p>
+<p id="count"></p>
+<p>For a new order, the model receives only the three values in green. It uses the share of late orders in the matching group as its estimate. This example illustrates the method. It cannot predict a real supplier’s performance.</p>
 </details>
-<details><summary>How did we count late deliveries?</summary>
-<p>We grouped the 10,000 fictional orders by distance, stock and time allowed. Each bar shows how many deliveries were late per 100 orders, rounded to the nearest whole number.</p>
-<p id="counts"></p>
-<p>Wednesday and Tuesday illustrate two time ranges. The records don’t tell us the exact weekday or guarantee when the gloves will arrive.</p>
+<details><summary>Why keep the codes out of the AI?</summary>
+<p>A colleague can use a supplier code to spot repeat orders. The AI doesn’t need that link. We remove the codes before calculating the estimate. Someone who knows the business might still recognise a pattern in masked data.</p>
 </details>
 <details><summary>Try locking a copy of the 10,000 orders</summary>
 <p>Hiding details lets someone read part of a record. Encryption locks the whole copy. Try unlocking it with the temporary key your browser creates.</p>
@@ -52,28 +54,41 @@ let seed=47;function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
 const pick=n=>Math.floor(rnd()*n),records=Array.from({length:10000},(_,i)=>{
 let j=pick(80),k=pick(120),who=staff[pick(10)],region=['Atlantic','Central','West'][pick(3)],rush=pick(3)===0,far=pick(2)===1,low=pick(4)===0;
 return {order:'ORD-'+(10001+i),supplier:names[j%10]+' Supply'+(j>=10?' '+(1+Math.floor(j/10)):''),product:things[k%10]+' · '+(100+k),contact:who,email:who.toLowerCase()+(i+1)+'@example.com',address:(i+1)+' Sample Road',note:['Call loading dock','Ask for receiving team','Use side gate'][pick(3)],unitPrice:(1+90*rnd()).toFixed(2),qty:1+pick(400),region,rush,far,low,late:rnd()<.03+.24*rush+.18*far+.27*low+.12*(rush&&low)}});
-const labels=['Order number','Supplier','Product','Contact','Email','Delivery address','Private note','Unit price','Quantity','Region','Deadline','Route','Stock','Delivered late?'];
 const ids=[new Map(),new Map()];
 function token(n,key){let m=ids[n];if(!m.has(key))m.set(key,(n?'P-':'S-')+String(m.size+1).padStart(3,'0'));return m.get(key)}
-const yes=b=>b?'Yes':'No',terms=r=>[r.rush?'Under 3 days':'3 days or more',r.far?'Long':'Local',r.low?'Low':'Normal',yes(r.late)];
-const cleaned=records.map(r=>[token(0,r.supplier),token(1,r.product),...terms(r)]);
-const raw=r=>[r.order,r.supplier,r.product,r.contact,r.email,r.address,r.note,'$'+r.unitPrice,r.qty,r.region,...terms(r)];
-function group(rows,n){let match=rows.filter(row=>row[0]===(n&1?'Under 3 days':'3 days or more')&&row[1]===(n&2?'Long':'Local')&&row[2]===(n&4?'Low':'Normal')),late=match.filter(row=>row[3]==='Yes').length;return {late,total:match.length,rate:100*late/match.length}}
 
-const rows=cleaned.map(r=>r.slice(2)),short=group(rows,5),long=group(rows,4);
-function bar(title,result){
-  const rate=Math.round(result.rate);
-  return '<div class="row"><b>'+title+'</b><strong>About '+rate+' in 100 were late</strong></div><div class="track" aria-hidden="true"><div style="width:'+rate+'%"></div></div>';
+function mask(r){
+ return {supplier:token(0,r.supplier),product:token(1,r.product),time:r.rush?'Under 3 days':'3 days or more',distance:r.far?'Long distance':'Nearby',stock:r.low?'Low':'Normal'};
 }
-el('wed').innerHTML=bar('Wednesday · 2 days to deliver',short);
-el('try').onclick=()=>{
-  const show=el('try').getAttribute('aria-expanded')==='false';
-  el('comparison').innerHTML=show?'<div class="early">'+bar('Tuesday · 3 days to deliver',long)+'</div><div class="note"><b>Order on Tuesday if you can.</b> With at least three days to deliver, about one in three orders arrived late. With less time, about two in three did. If Friday is essential, confirm stock before ordering.</div>':'';
-  el('try').setAttribute('aria-expanded',String(show));
-  el('try').textContent=show?'Hide Tuesday’s result':'What if we order on Tuesday instead?';
-};
-el('masked').textContent='Supplier '+cleaned[0][0]+' sold product '+cleaned[0][1];
-el('counts').textContent='Under three days — '+short.late+' of '+short.total+' were late. Three days or more — '+long.late+' of '+long.total+' were late.';
+function inputs({time,distance,stock}){return {time,distance,stock}}
+function train(examples){
+ const groups=new Map();
+ for(const {features,late} of examples){
+  const key=JSON.stringify(features),counts=groups.get(key)||{total:0,late:0};
+  counts.total++;if(late)counts.late++;
+  groups.set(key,counts);
+ }
+ return features=>groups.get(JSON.stringify(features));
+}
+const predict=train(records.map(r=>({features:inputs(mask(r)),late:r.late})));
+const samples=[
+ {supplier:'Maple Bay Supply',contact:'Rae',email:'rae@a.test',price:'$84.42'},
+ {supplier:'Cedar Hill Supply',contact:'Sam',email:'sam@a.test',price:'$62.00'}
+].map(s=>({...s,product:'Gloves',address:'1 Sample Road',rush:true,far:false,low:true}));
+let current=0,changed=false;
+function display(){
+ const r=samples[current],copy=mask(r),ai=inputs(copy),stats=predict(ai);
+ const fields={supplier:'Supplier',product:'Product',contact:'Contact',email:'Email',address:'Address',price:'Unit price',time:'Time allowed',distance:'Distance',stock:'Stock level'};
+ el('views').innerHTML=Object.entries(fields).map(([key,label])=>
+ '<tr><th scope="row">'+label+'</th><td>'+(r[key]??copy[key])+'</td>'+
+ (key in copy?'<td>'+copy[key]+'</td>':'<td class="skip">Removed</td>')+
+ (key in ai?'<td>'+ai[key]+'</td>':'<td class="skip">Excluded</td>')+'</tr>').join('');
+ el('result').innerHTML='<b>'+(changed?'Same estimate. ':'')+'About '+Math.round(stats.late*100/stats.total)+' in 100 similar orders arrived late.</b> '+(changed?'The supplier, contact and price changed. The AI received the same three values both times.':'Try changing the supplier and price. The estimate uses only time, distance and stock.');
+ el('count').textContent=stats.total+' past orders matched these three conditions. Of those, '+stats.late+' arrived late.';
+ el('swap').textContent=current?'Restore original supplier and price':'Change supplier and price';
+}
+el('swap').onclick=()=>{current=1-current;changed=true;display()};
+display();
 let version=0,verified=false,lockData=null;
 function draw(){
  el('lock').disabled=false;
