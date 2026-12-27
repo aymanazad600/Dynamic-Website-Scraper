@@ -1,73 +1,26 @@
-# Supplier quotes and data privacy
+# Dataset scraper and analyzer
 
-I built these tools to help purchasing teams **find the lowest total cost for an order** and **control which details colleagues can see**. Buyers can compare prices, check delivery dates and share a copy of a quote without revealing the supplier’s name.
+I built a Python tool that searches Kaggle for public datasets, checks what each file contains and puts the results in Excel. A separate masking tool removes personal details before analysis.
 
-**Select a picture to try a demo.** Each uses fictional data. You don’t need an account or a file.
+**Can we find out whether customers who complained were more likely to leave a bank, without knowing who they were?** Here’s how the two tools help.
 
-## 1. Which supplier offers the best deal?
+## 1. Find the right dataset
 
-You need paper, tape and labels within five days. Buying each item at the lowest price costs **CAD $658** after shipping. Your budget is **$650**.
+For my [bank customer analysis](https://github.com/aymanazad600/bank-customer-churn-risk-analysis), I needed four things about each customer — their credit score, the number of products they used, how many complaints they made and whether they left.
 
-Try buying paper from North, the company already delivering your tape. The paper costs more, but you avoid a separate delivery fee.
+The scraper checked **20 Kaggle results**. Only **one** listed all four column names. I could start with that file instead of opening every spreadsheet by hand.
 
-[![Try demo quotes. Compare prices and delivery fees for paper, tape and labels.](Screenshots/demo-supplier.png)](https://aymanazad600.github.io/Dynamic-Website-Scraper/supplier/)
+[Compare the 20 saved search results →](https://aymanazad600.github.io/Dynamic-Website-Scraper/?v=bank#compare)
 
-<details>
-<summary><strong>See how the order comes in $27 under budget</strong></summary>
+## 2. Analyze the data without customer names
 
-| Cost | Cheapest price for each item | Paper and tape from North |
-| :--- | ---: | ---: |
-| Products | $578 | $598 |
-| Delivery | $80 | $25 |
-| **Total** | **$658** | **$623** |
+The demo uses **10,000 fictional customers**. It replaces each name with a code and removes contact details. The analyzer gets just two answers for each person. Did they complain? Did they leave?
 
-The paper costs $20 more. Delivery costs $55 less. **You save $35 on this sample order.**
+[![Try the analysis. See an original customer record, the masked copy and what reaches the analyzer.](Screenshots/masked-bank.svg)](https://aymanazad600.github.io/Dynamic-Website-Scraper/privacy/?v=bank-data)
 
-</details>
+Select **Analyze 10,000 masked records** to compare the percentage who left in each group. You can also preview a request for an AI summary that contains only group totals. The demo runs in your browser and sends nothing to an AI service.
 
-## 2. What does a colleague need to see?
-
-A colleague needs to check the delivery fees. They need to know which items came from the same supplier, but they don’t need the supplier’s name or email address.
-
-The tool replaces each supplier’s name with a code. When the same code appears beside paper and tape, your colleague can check that you paid for delivery only once.
-
-[![Try quote masking. Compare a buyer’s original quote with the coded copy a colleague sees.](Screenshots/demo-masking.png)](https://aymanazad600.github.io/Dynamic-Website-Scraper/masking/)
-
-*The review copy still shows prices. Keep the list that connects codes to names with the buyer.*
-
-## 3. What does the AI actually see?
-
-Can you use AI to flag possible delays without sharing supplier names or prices? Compare the same order side by side. The buyer keeps the original, a colleague sees a masked copy, and the AI receives **only the time allowed, distance and stock level**.
-
-[![Try the privacy demo. Compare the original order, masked copy and actual AI inputs.](Screenshots/ai-privacy.svg)](https://aymanazad600.github.io/Dynamic-Website-Scraper/privacy/)
-
-**Try changing the supplier and price.** The AI receives the same three details, so its estimate stays the same. The model learns from 10,000 fictional orders in your browser. No order data goes to an external AI service.
-
----
-
-## Private trial for purchasing teams
-
-**Do you compare supplier quotes by hand?** Bring one purchasing question to a private walkthrough. We’ll use sample prices to see which suppliers can fill your order on time and what you’d pay after delivery.
-
-The private tool runs offline on your computer. It checks stock, minimum order sizes and delivery dates, then prepares a cost comparison you can review with your team.
-
-**[Request a private trial with Ayman Azad on LinkedIn →](https://www.linkedin.com/in/ayman-azad-analytics/)**
-
-Tell me what you buy and how you compare quotes today. Please leave supplier names, prices and files out of your message.
-
-*The private trial covers quote comparison and masking. File encryption and the AI example are separate demonstrations using fictional records.*
-
----
-
-## Related project · Choosing a dataset on Kaggle
-
-Before comparing prices or building a report, I need to know whether the files contain the right information. I built a Python tool to check column names across datasets and list the results in Excel.
-
-For my [bank customer churn analysis](https://github.com/aymanazad600/bank-customer-churn-risk-analysis), I needed four details about each customer. Did they leave the bank? What was their credit score? How many products did they use? How many complaints did they file?
-
-**Only one of 20 search results listed all four column names.**
-
-[Compare the 20 Kaggle datasets →](https://aymanazad600.github.io/Dynamic-Website-Scraper/#compare)
+## How I checked the results
 
 <details>
 <summary><strong>Which file matched the bank report?</strong></summary>
@@ -113,4 +66,13 @@ The [updated selector](agent.py) checks up to eight files per dataset individual
 
 </details>
 
-[Back to top ↑](#supplier-quotes-and-data-privacy) · [All projects](https://github.com/aymanazad600)
+<details>
+<summary><strong>Separate business example · Comparing supplier quotes</strong></summary>
+
+[Compare supplier prices](https://aymanazad600.github.io/Dynamic-Website-Scraper/supplier/) or [see how to hide supplier names](https://aymanazad600.github.io/Dynamic-Website-Scraper/masking/). The offline purchasing tool checks stock, delivery fees and deadlines before a buyer places an order.
+
+[Request a private purchasing trial on LinkedIn](https://www.linkedin.com/in/ayman-azad-analytics/). Please describe your workflow without sending confidential files.
+
+</details>
+
+[Back to top ↑](#dataset-scraper-and-analyzer) · [All projects](https://github.com/aymanazad600)
