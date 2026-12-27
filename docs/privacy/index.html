@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>What does the AI see? · Ayman Azad</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Find and mask data · Ayman Azad</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#123047;font:17px/1.48 "Segoe UI",Arial,sans-serif}
 nav,main{width:min(1060px,94%);margin:auto}header{background:#113447;color:white}
@@ -21,80 +21,74 @@ details{border-top:1px solid #cfdddd;padding:14px 0}summary{cursor:pointer;color
 details p{margin:12px 0}code{overflow-wrap:anywhere;display:block;font-size:14px}footer{font-size:14px;color:#486274;padding:14px 0}
 @media(max-width:780px){
 table,thead,tbody{display:block}tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}thead th:first-child{display:none}tbody th{grid-column:1/-1;padding:4px 8px;font-size:13px}td,thead th,tbody td.skip,tbody td:last-child.skip{font-size:14px;padding:7px 6px}tbody tr+tr td{border:none}nav{font-size:14px}main{padding:18px 0}body{font-size:16px}button{width:100%}}
-</style></head><body>
-<header><nav><b>Ayman Azad · Data privacy</b><a href="https://github.com/aymanazad600/Dynamic-Website-Scraper">Back to project</a></nav></header>
+section{padding:20px 0 8px;border-top:1px solid #cfdee4;margin-top:20px}h2{margin:0 0 10px;font-size:clamp(21px,3vw,27px);letter-spacing:-.03em;line-height:1.25}main a{color:#006858;font-weight:600}table{margin:16px 0}#result{margin-top:16px}#result p:last-child{margin:0}#result strong{color:#006858}details{margin-top:14px}button{font-size:16px}main{max-width:940px}thead th{font-size:16px}tr>*{padding:8px 12px}@media(max-width:780px){thead th,td{font-size:14px;padding:7px 5px}tbody th{padding:4px 6px}} </style></head><body>
+<header><nav><b>Ayman Azad · Dataset tools</b><a href="https://github.com/aymanazad600/Dynamic-Website-Scraper">GitHub project</a></nav></header>
 <main>
-<small>Fictional data · Runs in your browser</small>
-<h1>What does the AI actually see?</h1>
-<p>Can a buyer use AI to spot possible delays while keeping supplier names and prices private?</p>
-<p>Compare the same order below. The buyer keeps the original. A colleague sees codes in place of supplier and product names. <b>The AI gets just three details.</b></p>
-<table aria-label="Three views of the same order">
-<thead><tr><th scope="col">Order detail</th><th scope="col">Original order</th><th scope="col">Masked copy</th><th scope="col">What the AI sees</th></tr></thead>
-<tbody id="views"></tbody></table>
-<div class="actions"><button id="swap">Change supplier and price</button><span>Watch what changes in the AI column.</span></div>
-<div id="result" aria-live="polite"></div>
-<details><summary>What did the AI learn from 10,000 past orders?</summary>
-<p>A small model runs in this browser. For each fictional past order, it learns from the time allowed, distance and stock level, plus the answer to one question — did it arrive late?</p>
-<p id="count"></p>
-<p>For a new order, the model receives only the three values in green. It uses the share of late orders in the matching group as its estimate. This example illustrates the method. It cannot predict a real supplier’s performance.</p>
+<small>Dataset scraper and analyzer</small>
+<h1>Find useful data. Keep names private.</h1>
+<p>My bank report started with a question. <b>Were customers who complained more likely to leave?</b> I needed a file that recorded both facts. I didn’t need anyone’s name.</p>
+<section>
+<h2>1. Find a file that answers the question</h2>
+<p>My Python scraper searches Kaggle, a website where people publish datasets. It reads the column names in each file and lists the matches in Excel.</p>
+<p>For the full report, I needed complaint counts, whether each customer left, credit scores and the number of bank products each customer used.</p>
+<div id="match"></div>
+</section>
+<section>
+<h2>2. Remove private details before analysis</h2>
+<p>Here’s one of 10,000 fictional customers. The masking tool replaces the name with a code and removes contact details. For this question, the analyzer needs only two answers.</p>
+<table aria-label="One customer before masking, after masking and during analysis"><thead><tr><th scope="col">Customer detail</th><th scope="col">Original record</th><th scope="col">Masked copy</th><th scope="col">Analyzer sees</th></tr></thead><tbody id="views"></tbody></table>
+<button id="run" aria-controls="result" aria-expanded="false">Analyze 10,000 masked records</button>
+<div id="result" role="status" hidden></div>
+<details><summary>What could I share with an AI assistant?</summary>
+<p>For a written summary, the assistant only needs group totals. Here’s a sample request you could review before sharing.</p>
+<blockquote id="prompt"></blockquote>
+<p>This demo runs in your browser. It sends nothing to an AI service. Even coded records can sometimes identify people. Review the totals and your sharing rules first.</p>
 </details>
-<details><summary>Why keep the codes out of the AI?</summary>
-<p>A colleague can use a supplier code to spot repeat orders. The AI doesn’t need that link. We remove the codes before calculating the estimate. Someone who knows the business might still recognise a pattern in masked data.</p>
-</details>
-<details><summary>Try locking a copy of the 10,000 orders</summary>
-<p>Hiding details lets someone read part of a record. Encryption locks the whole copy. Try unlocking it with the temporary key your browser creates.</p>
-<button id="lock" onclick="encryptAll()">Lock the copy</button> <button id="unlock" hidden onclick="unlockAll()">Unlock and check</button>
+<details><summary>How does this protect the original file?</summary>
+<p>The tool creates a separate copy. Only two yes-or-no answers per customer reach the calculation. The original stays unchanged. You can also encrypt a copy of the fictional records using a temporary key in this browser.</p>
+<button id="lock" onclick="encryptAll()">Encrypt the sample</button> <button id="unlock" hidden onclick="unlockAll()">Unlock and check</button>
 <p id="status" role="status"></p><code id="preview"></code>
 </details>
-<footer>All orders are fictional. Your browser does the work on this device. No files are uploaded.</footer>
-</main>
-<script>
-const el=id=>document.getElementById(id),num=n=>n.toLocaleString('en-CA'),names=['Maple Bay','Cedar Hill','Harbour','Granite','Blue Pine','Willow','Coast','Juniper','North','Brook'],things=['Tape','Gloves','Paper','Vests','Cups','Labels','Lids','Boxes','Napkins','Envelopes'],staff=['Jules','Lee','Sam','Alex','Jo','Rae','Kim','Ari','Morgan','Lou'];
-let seed=47;function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
-const pick=n=>Math.floor(rnd()*n),records=Array.from({length:10000},(_,i)=>{
-let j=pick(80),k=pick(120),who=staff[pick(10)],region=['Atlantic','Central','West'][pick(3)],rush=pick(3)===0,far=pick(2)===1,low=pick(4)===0;
-return {order:'ORD-'+(10001+i),supplier:names[j%10]+' Supply'+(j>=10?' '+(1+Math.floor(j/10)):''),product:things[k%10]+' · '+(100+k),contact:who,email:who.toLowerCase()+(i+1)+'@example.com',address:(i+1)+' Sample Road',note:['Call loading dock','Ask for receiving team','Use side gate'][pick(3)],unitPrice:(1+90*rnd()).toFixed(2),qty:1+pick(400),region,rush,far,low,late:rnd()<.03+.24*rush+.18*far+.27*low+.12*(rush&&low)}});
-const ids=[new Map(),new Map()];
-function token(n,key){let m=ids[n];if(!m.has(key))m.set(key,(n?'P-':'S-')+String(m.size+1).padStart(3,'0'));return m.get(key)}
-
-function mask(r){
- return {supplier:token(0,r.supplier),product:token(1,r.product),time:r.rush?'Under 3 days':'3 days or more',distance:r.far?'Long distance':'Nearby',stock:r.low?'Low':'Normal'};
+</section>
+<footer>Saved Kaggle search results · Fictional customer records · No uploads</footer>
+</main><script>
+const el=id=>document.getElementById(id);
+const headers=[[1,["customer_id","credit_score","country","gender","age","tenure","balance","products_number","credit_card","active_member","estimated_salary","churn"]],[2,["RowNumber","CustomerId","Surname","CreditScore","Geography","Gender","Age","Tenure","Balance","NumOfProducts","HasCrCard","IsActiveMember","EstimatedSalary","Exited"]],[3,["customer_id","credit_score","country","gender","age","tenure","balance","products_number","credit_card","active_member","estimated_salary","churn"]],[4,["RowNumber","CustomerId","Surname","CreditScore","Geography","Gender","Age","Tenure","Balance","NumOfProducts","HasCrCard","IsActiveMember","EstimatedSalary","Exited"]],[5,["RowNumber","CustomerId","Surname","CreditScore","Geography","Gender","Age","Tenure","Balance","NumOfProducts","HasCrCard","IsActiveMember","EstimatedSalary","Exited"]],[6,["id","CustomerId","Surname","CreditScore","Geography","Gender","Age","Tenure","Balance","NumOfProducts","HasCrCard","IsActiveMember","EstimatedSalary","Exited"]],[7,["RowNumber","CustomerId","Surname","CreditScore","Geography","Gender","Age","Tenure","Balance","NumOfProducts","HasCrCard","IsActiveMember","EstimatedSalary","Exited","Complain","Satisfaction Score","Card Type","Point Earned"]],[8,["CustomerID","Count","Country","State","City","Zip Code","Lat Long","Latitude","Longitude","Gender","Senior Citizen","Partner","Dependents","Tenure Months","Phone Service","Multiple Lines","Internet Service","Online Security","Online Backup","Device Protection","Tech Support","Streaming TV","Streaming Movies","Contract","Paperless Billing","Payment Method","Monthly Charges","Total Charges","Churn Label","Churn Value","Churn Score","CLTV","Churn Reason"]],[9,["customerID","gender","SeniorCitizen","Partner","Dependents","tenure","PhoneService","MultipleLines","InternetService","OnlineSecurity","OnlineBackup","DeviceProtection","TechSupport","StreamingTV","StreamingMovies","Contract","PaperlessBilling","PaymentMethod","MonthlyCharges","TotalCharges","Churn"]],[10,["RowNumber","CustomerId","Surname","CreditScore","Geography","Gender","Age","Tenure","Balance","NumOfProducts","HasCrCard","IsActiveMember","EstimatedSalary","Exited"]],[11,["CustomerID","Count","Country","State","City","Zip Code","Lat Long","Latitude","Longitude","Gender","Senior Citizen","Partner","Dependents","Tenure Months","Phone Service","Multiple Lines","Internet Service","Online Security","Online Backup","Device Protection","Tech Support","Streaming TV","Streaming Movies","Contract","Paperless Billing","Payment Method","Monthly Charges","Total Charges","Churn Label","Churn Value","Churn Score","CLTV","Churn Reason"]],[12,["CustomerID","Age","Gender","Tenure","MonthlyCharges","Contract","PaymentMethod","TotalCharges","Churn"]],[13,["Customer ID","Gender","Age","Under 30","Senior Citizen","Married","Dependents","Number of Dependents","Country","State","City","Zip Code","Latitude","Longitude","Population","Quarter","Referred a Friend","Number of Referrals","Tenure in Months","Offer","Phone Service","Avg Monthly Long Distance Charges","Multiple Lines","Internet Service","Internet Type","Avg Monthly GB Download","Online Security","Online Backup","Device Protection Plan","Premium Tech Support","Streaming TV","Streaming Movies","Streaming Music","Unlimited Data","Contract","Paperless Billing","Payment Method","Monthly Charge","Total Charges","Total Refunds","Total Extra Data Charges","Total Long Distance Charges","Total Revenue","Satisfaction Score","Customer Status","Churn Label","Churn Score","CLTV","Churn Category","Churn Reason"]],[14,["customerID","gender","SeniorCitizen","Partner","Dependents","tenure","PhoneService","MultipleLines","InternetService","OnlineSecurity","OnlineBackup","DeviceProtection","TechSupport","StreamingTV","StreamingMovies","Contract","PaperlessBilling","PaymentMethod","MonthlyCharges","TotalCharges","Churn"]],[15,["id","full_name","credit_sco","gender","age","occupation","balance","monthly_ir","address","origin_province","tenure_ye","married","nums_card","nums_service","active_member","last_active_date","last_transaction_month","created_date","exit","customer_segment","engagement_score","loyalty_level","digital_behavior","risk_score","risk_segment","cluster_group"]],[16,["RowNumber","CustomerId","Surname","CreditScore","Geography","Gender","Age","Tenure","Balance","NumOfProducts","HasCrCard","IsActiveMember","EstimatedSalary","Exited"]],[17,["Surname","CreditScore","Age","Tenure","Balance","NumOfProducts","HasCrCard","IsActiveMember","EstimatedSalary","Exited","Surname_tfidf_0","Surname_tfidf_1","Surname_tfidf_2","Surname_tfidf_3","Surname_tfidf_4","France","Germany","Spain","Female","Male","Mem__no__Products","Cred_Bal_Sal","Bal_sal","Tenure_Age","Age_Tenure_product"]],[18,["customerID","gender","SeniorCitizen","Partner","Dependents","tenure","PhoneService","MultipleLines","InternetService","OnlineSecurity","OnlineBackup","DeviceProtection","TechSupport","StreamingTV","StreamingMovies","Contract","PaperlessBilling","PaymentMethod","MonthlyCharges","TotalCharges","Churn"]],[19,["RowNumber","CustomerId","Surname","First Name","Date of Birth","Gender","Marital Status","Number of Dependents","Occupation","Income","Education Level","Address","Contact Information","Customer Tenure","Customer Segment","Preferred Communication Channel","Credit Score","Credit History Length","Outstanding Loans","Churn Flag","Churn Reason","Churn Date","Balance","NumOfProducts","NumComplaints"]],[20,["account_length","area_code","international_plan","voice_mail_plan","number_vmail_messages","total_day_minutes","total_day_calls","total_day_charge","total_eve_minutes","total_eve_calls","total_eve_charge","total_night_minutes","total_night_calls","total_night_charge","total_intl_minutes","total_intl_calls","total_intl_charge","customer_service_calls","churn"]]];
+const required=['Churn Flag','NumComplaints','Credit Score','NumOfProducts'];
+const found=headers.filter(([,cols])=>required.every(c=>cols.includes(c)));
+el('match').innerHTML='<b>Only '+found.length+' of '+headers.length+' files listed all four column names.</b> <a href="../?v=bank#compare">Compare the saved Kaggle results →</a>';
+let seed=27;function random(){seed=seed*16807%2147483647;return seed/2147483647}
+const records=Array.from({length:10000},(_,i)=>{
+ const count=i===0?2:random()<.3?1+Math.floor(random()*4):0;
+ return {'First Name':['Sam','Jo','Lee','Alex'][i%4],Surname:['Hill','Lake','Reed'][i%3],'Contact Information':'c'+(i+1)+'@a.test',CustomerId:90001+i,NumComplaints:count,'Churn Flag':i===0||random()<(count ? .21 : .09)?1:0,'Credit Score':650+Math.floor(random()*100),NumOfProducts:1+Math.floor(random()*4)};
+});
+function mask(r,i){
+ return {code:'C'+String(i+1).padStart(4,'0'),complaints:r.NumComplaints,left:r['Churn Flag']===1};
 }
-function inputs({time,distance,stock}){return {time,distance,stock}}
-function train(examples){
- const groups=new Map();
- for(const {features,late} of examples){
-  const key=JSON.stringify(features),counts=groups.get(key)||{total:0,late:0};
-  counts.total++;if(late)counts.late++;
-  groups.set(key,counts);
- }
- return features=>groups.get(JSON.stringify(features));
+const masked=records.map(mask);
+function inputs(r){return {complained:r.complaints>0,left:r.left}}
+const rows=masked.map(inputs),r=records[0],m=masked[0],a=rows[0],yes=b=>b?'Yes':'No';
+const fields=[['Name',r['First Name']+' '+r.Surname,m.code],['Email',r['Contact Information']],['Customer ID',r.CustomerId],['Credit score',r['Credit Score']],['Bank products',r.NumOfProducts],['Complaints',r.NumComplaints,m.complaints,yes(a.complained)+' (at least one)'],['Left the bank?',yes(m.left),yes(m.left),yes(a.left)]];
+el('views').innerHTML=fields.map(([k,v,w,z])=>'<tr><th scope="row">'+k+'</th><td>'+v+'</td>'+(w===undefined?'<td class="skip">Removed</td>':'<td>'+w+'</td>')+(z===undefined?'<td class="skip">Excluded</td>':'<td>'+z+'</td>')+'</tr>').join('');
+function summarize(input){
+ return [true,false].map(flag=>{const group=input.filter(x=>x.complained===flag),left=group.filter(x=>x.left).length;return {left,n:group.length,rate:Math.round(100*left/group.length)}});
 }
-const predict=train(records.map(r=>({features:inputs(mask(r)),late:r.late})));
-const samples=[
- {supplier:'Maple Bay Supply',contact:'Rae',email:'rae@a.test',price:'$84.42'},
- {supplier:'Cedar Hill Supply',contact:'Sam',email:'sam@a.test',price:'$62.00'}
-].map(s=>({...s,product:'Gloves',address:'1 Sample Road',rush:true,far:false,low:true}));
-let current=0,changed=false;
-function display(){
- const r=samples[current],copy=mask(r),ai=inputs(copy),stats=predict(ai);
- const fields={supplier:'Supplier',product:'Product',contact:'Contact',email:'Email',address:'Address',price:'Unit price',time:'Time allowed',distance:'Distance',stock:'Stock level'};
- el('views').innerHTML=Object.entries(fields).map(([key,label])=>
- '<tr><th scope="row">'+label+'</th><td>'+(r[key]??copy[key])+'</td>'+
- (key in copy?'<td>'+copy[key]+'</td>':'<td class="skip">Removed</td>')+
- (key in ai?'<td>'+ai[key]+'</td>':'<td class="skip">Excluded</td>')+'</tr>').join('');
- el('result').innerHTML='<b>'+(changed?'Same estimate. ':'')+'About '+Math.round(stats.late*100/stats.total)+' in 100 similar orders arrived late.</b> '+(changed?'The supplier, contact and price changed. The AI received the same three values both times.':'Try changing the supplier and price. The estimate uses only time, distance and stock.');
- el('count').textContent=stats.total+' past orders matched these three conditions. Of those, '+stats.late+' arrived late.';
- el('swap').textContent=current?'Restore original supplier and price':'Change supplier and price';
-}
-el('swap').onclick=()=>{current=1-current;changed=true;display()};
-display();
+const [withComplaint,without]=summarize(rows);
+const totals=x=>x.left+' of '+x.n.toLocaleString('en-US');
+el('prompt').textContent='Summarize these fictional results in plain English. Among customers who complained, '+totals(withComplaint)+' left. Among those who didn’t complain, '+totals(without)+' left. Avoid assuming what caused them to leave.';
+el('run').onclick=()=>{
+ const box=el('result');box.hidden=!box.hidden;
+ el('run').setAttribute('aria-expanded',String(!box.hidden));
+ el('run').textContent=box.hidden?'Analyze 10,000 masked records':'Hide results';
+ box.innerHTML='<p><strong>In this fictional sample, '+withComplaint.rate+'% of customers who complained left the bank, compared with '+without.rate+'% of those who didn’t.</strong></p><p>We could answer the question without knowing who the customers were. These sample numbers illustrate the process and don’t establish why customers left.</p><a href="https://github.com/aymanazad600/bank-customer-churn-risk-analysis">Read the original bank analysis →</a>';
+ if(!box.hidden)box.scrollIntoView({block:'nearest'});
+};
 let version=0,verified=false,lockData=null;
 function draw(){
  el('lock').disabled=false;
  el('unlock').hidden=!lockData||verified;
  el('unlock').disabled=false;
- el('status').textContent=verified?'All 10,000 orders match the originals.':lockData?'Locked. Here is the beginning of the encrypted copy.':'';
+ el('status').textContent=verified?'All 10,000 records match the originals.':lockData?'Locked. Here is the beginning of the encrypted copy.':'';
  el('preview').textContent=verified?'':lockData?.preview||'';
 }
 async function encryptAll(){let id=++version;verified=false;lockData=null;draw();el('lock').disabled=true;el('unlock').disabled=true;el('status').textContent='Encrypting the sample…';try{const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']),iv=crypto.getRandomValues(new Uint8Array(12)),bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(records)));
