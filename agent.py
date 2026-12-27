@@ -22,6 +22,7 @@ Output:
 from __future__ import annotations
 
 import argparse
+import csv
 import os
 import re
 from pathlib import Path
@@ -46,6 +47,7 @@ KAGGLE_BASE_URL = "https://www.kaggle.com"
 COLUMNS = [
     "search_rank",
     "dataset_title",
+    "field_check", "best_file", "exact_fields", "possible_fields", "missing_fields",
     "dataset_ref",
     "result_url",
     "result_type",
@@ -74,7 +76,6 @@ COLUMNS = [
     "about_dataset",
     "tags",
     "business_problem",
-    "project_fit_score",
     "recommendation",
     "metadata_notes",
 ]
@@ -138,6 +139,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max", type=int, default=MAX_DATASETS, help=f"Maximum dataset rows. Default: {MAX_DATASETS}")
     parser.add_argument("--include-notebooks", action="store_true", help="Also include visible /code/ result cards")
     parser.add_argument("--no-download", action="store_true", help="Skip dataset downloads and only use visible/API metadata")
+    parser.add_argument("--require", default="", help="Comma-separated columns to check per file")
     return parser.parse_args()
 
 
@@ -438,7 +440,9 @@ def sample_row_count(path: Path) -> str:
     try:
         if suffix in {".csv", ".tsv"}:
             with path.open("r", encoding="utf-8", errors="ignore") as handle:
-                return str(max(0, sum(1 for _ in handle) - 1))
+                rows = csv.reader(handle, delimiter="\t" if suffix == ".tsv" else ",", strict=True)
+                next(rows, None)
+                return str(sum(1 for row in rows if row))
         if suffix in {".xlsx", ".xls"}:
             return str(len(pd.read_excel(path, usecols=[0])))
         if suffix == ".jsonl":
@@ -451,6 +455,48 @@ def sample_row_count(path: Path) -> str:
     except Exception:
         return ""
     return ""
+
+
+ALTERNATIVES = [
+    {"churnflag", "churn", "exited", "churnlabel", "exit"},
+    {"numofproducts", "productsnumber", "productcount"},
+    {"numcomplaints", "complaintcount", "numberofcomplaints"},
+]
+
+
+def field_key(name):
+    return re.sub("[^a-z0-9]", "", name.casefold())
+
+
+def check_fields(files, required):
+    """Choose one file. Alternative spellings require a manual check."""
+    if not required:
+        return {"field_check": "No requirements supplied"}
+    best = None
+    result = {"field_check": "No readable headers"}
+    for path in files[:MAX_HEADER_FILES_PER_DATASET]:
+        headers = [str(h).strip() for h in headers_from_file(path)]
+        if not headers:
+            continue
+        exact, possible, missing = [], [], []
+        for name in required:
+            if any(h.casefold() == name.casefold() for h in headers):
+                exact.append(name)
+                continue
+            key = field_key(name)
+            choices = [h for h in headers if key and (field_key(h) == key or
+                       any(key in g and field_key(h) in g for g in ALTERNATIVES))]
+            if choices:
+                possible.append(name + " -> " + " / ".join(choices))
+            else:
+                missing.append(name)
+        rank = (-len(missing), len(exact))
+        if best is None or rank > best:
+            best = rank
+            result = dict(field_check="Missing" if missing else "Review" if possible else "Exact",
+                          best_file=path.name, exact_fields=", ".join(exact),
+                          possible_fields=", ".join(possible), missing_fields=", ".join(missing))
+    return result
 
 
 def guess_target_column(headers: str) -> str:
@@ -479,11 +525,7 @@ def extract_headers(files: list[Path]) -> tuple[str, str, str, str, str, str]:
 
     header_text = unique_join(headers)
     column_count = str(len([value for value in header_text.split(", ") if value.strip()])) if header_text else ""
-    row_count = ""
-    for path in selected_files:
-        row_count = sample_row_count(path)
-        if row_count:
-            break
+    row_count = sample_row_count(selected_files[0]) if selected_files else ""
     return (
         unique_join(file_names, separator="; "),
         dataset_file_types(selected_files),
@@ -508,35 +550,11 @@ def business_problem(title: str, description: str, tags: str, search_text: str) 
     return f"Business/data analysis relevance: {', '.join(hits[:8])}" if hits else ""
 
 
-def project_fit_score(row: dict[str, Any], search_text: str) -> int:
-    evidence = " ".join(str(value) for value in row.values()) + " " + search_text
-    lower = evidence.lower()
-
-    def has_real_value(column: str) -> bool:
-        value = clean_text(row.get(column, ""))
-        return bool(value and not value.startswith("Not provided"))
-
-    score = 3
-    if has_real_value("column_headers"):
-        score += 2
-    if has_real_value("visible_downloads") or has_real_value("visible_votes") or has_real_value("api_downloads"):
-        score += 1
-    if has_real_value("license"):
-        score += 1
-    if has_real_value("usability"):
-        score += 1
-    if any(word in lower for word in BUSINESS_WORDS):
-        score += 2
-    if "toy dataset" in lower or "beginner" in lower:
-        score -= 1
-    return max(1, min(10, score))
-
-
 def recommendation(row: dict[str, Any], skipped_download_reason: str = "") -> str:
     if skipped_download_reason:
         return skipped_download_reason
 
-    notes = [f"Fit score {row.get('project_fit_score', '')}/10."]
+    notes = [f"Column check: {row.get('field_check', '')}."]
     if row.get("business_problem"):
         notes.append(row["business_problem"])
     if row.get("column_headers"):
@@ -608,7 +626,7 @@ def api_search_fallback(api: Any, search_text: str, max_rows: int) -> list[dict[
     return rows
 
 
-def row_from_visible_card(api: Any, card: dict[str, Any], search_text: str, no_download: bool) -> dict[str, Any]:
+def row_from_visible_card(api: Any, card: dict[str, Any], search_text: str, no_download: bool, required=()) -> dict[str, Any]:
     ref = card.get("dataset_ref", "")
     detail, detail_note = dataset_details(api, ref)
     safe_ref_name = re.sub(r"[^A-Za-z0-9_.-]+", "_", ref or f"rank_{card.get('search_rank', '')}")
@@ -641,7 +659,10 @@ def row_from_visible_card(api: Any, card: dict[str, Any], search_text: str, no_d
     elif ref and row.get("result_type") == "Dataset":
         skipped_download_reason = download_dataset(api, ref, dataset_dir)
 
-    files = data_files(dataset_dir) if dataset_dir.exists() else []
+    files = data_files(dataset_dir) if dataset_dir.exists() and not no_download else []
+    row.update(check_fields(files, required))
+    if row.get("best_file"):
+        files.sort(key=lambda path: path.name != row["best_file"])
     row["file_count"] = str(len(files)) if files else card.get("_visible_file_count", "")
     (
         row["file_name"],
@@ -659,7 +680,6 @@ def row_from_visible_card(api: Any, card: dict[str, Any], search_text: str, no_d
         row["tags"],
         search_text,
     )
-    row["project_fit_score"] = project_fit_score(row, search_text)
     row["recommendation"] = recommendation(row, skipped_download_reason)
 
     notes = []
@@ -812,7 +832,7 @@ def collect_visible_cards(search_url: str, search_text: str, max_rows: int, incl
 def polish_excel(path: Path) -> None:
     workbook = load_workbook(path)
     sheet = workbook.active
-    sheet.freeze_panes = "A2"
+    sheet.freeze_panes = "C2"
     sheet.auto_filter.ref = sheet.dimensions
 
     header_fill = PatternFill("solid", fgColor="1F4E78")
@@ -822,26 +842,28 @@ def polish_excel(path: Path) -> None:
         cell.font = header_font
         cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
 
-    wrap_columns = {"K", "Z", "AC", "AF", "AG"}
-    preferred_widths = {
-        "B": 32, "C": 28, "D": 45, "K": 55, "L": 32, "Z": 60,
-        "AC": 45, "AF": 55, "AG": 45,
-    }
+    wrap_columns = {"exact_fields", "possible_fields", "missing_fields", "metadata_notes",
+                    "recommendation", "column_headers", "visible_summary", "about_dataset"}
+    preferred_widths = {"dataset_title": 36, "field_check": 24, "best_file": 34,
+                        "result_url": 44, "column_headers": 60}
     for column_cells in sheet.columns:
         column_letter = column_cells[0].column_letter
         max_length = max(len(str(cell.value or "")) for cell in column_cells[:200])
         sheet.column_dimensions[column_letter].width = preferred_widths.get(
-            column_letter,
+            column_cells[0].value,
             min(max(max_length + 2, 12), 45),
         )
         for cell in column_cells[1:]:
-            cell.alignment = Alignment(vertical="top", wrap_text=column_letter in wrap_columns)
+            cell.alignment = Alignment(vertical="top", wrap_text=column_cells[0].value in wrap_columns)
 
     workbook.save(path)
 
 
 def save_rows(rows: list[dict[str, Any]]) -> None:
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    # Treat external strings as text, including spreadsheet formula prefixes.
+    rows = [{k: "'" + v if isinstance(v, str) and v.lstrip().startswith(("=", "+", "-", "@")) else v
+             for k, v in row.items()} for row in rows]
     pd.DataFrame(rows, columns=COLUMNS).to_excel(OUTPUT_FILE, index=False, engine="openpyxl")
     polish_excel(OUTPUT_FILE)
     log(f"Saved Excel file: {OUTPUT_FILE}")
@@ -851,7 +873,6 @@ def error_row(message: str, search_text: str = "") -> dict[str, Any]:
     row: dict[str, Any] = {column: "" for column in COLUMNS}
     row["dataset_title"] = "No output generated"
     row["about_dataset"] = search_text
-    row["project_fit_score"] = 1
     row["recommendation"] = "Fix the setup issue shown in metadata_notes, then rerun agent.py."
     row["metadata_notes"] = message
     return row
@@ -883,10 +904,11 @@ def main() -> None:
         log("Falling back to Kaggle API search results")
         cards = api_search_fallback(api, search_text, args.max)
 
+    required = list(dict.fromkeys(x.strip() for x in args.require.split(",") if x.strip()))
     rows: list[dict[str, Any]] = []
     for index, card in enumerate(cards, start=1):
         log(f"[{index}/{len(cards)}] Processing {card.get('dataset_ref')}")
-        row = row_from_visible_card(api, card, search_text, args.no_download)
+        row = row_from_visible_card(api, card, search_text, args.no_download, required)
         row["metadata_notes"] = " ".join(part for part in [visible_note, api_note, row.get("metadata_notes", "")] if part)
         rows.append(row)
 
