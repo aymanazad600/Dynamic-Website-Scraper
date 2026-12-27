@@ -1,14 +1,19 @@
 # Dataset selector and supplier quote review
 
-**The cheapest item can make the order more expensive.** In a sample order, choosing the lowest unit prices cost **CAD $658** after delivery. Comparing suppliers across the whole order brought it to **$623**.
+**Can you get a $658 order under a $650 budget?**
 
-[Try the public dataset selector](https://aymanazad600.github.io/Dynamic-Website-Scraper/) &nbsp; · &nbsp; [Request a private supplier trial](https://www.linkedin.com/in/ayman-azad-analytics/)
+Buy paper, tape and labels from three fictional suppliers. Pick a delivery deadline, compare quotes and see how shipping changes the total.
+
+**[Try the supplier demo →](https://aymanazad600.github.io/Dynamic-Website-Scraper/supplier/)** &nbsp; · &nbsp; [Compare Kaggle datasets](https://aymanazad600.github.io/Dynamic-Website-Scraper/) &nbsp; · &nbsp; [Request a private trial](https://www.linkedin.com/in/ayman-azad-analytics/)
+
+*The demo uses fixed sample quotes. No uploads or sign-in.*
 
 ## For purchasing teams
 
-Does a cheaper quote still work once you include freight, stock and delivery dates?
-
 The private pilot compares a combined CSV of supplier quotes. It flags unavailable items, checks minimum quantities and adds shipping once per supplier. Buyers can review the proposed order and export the figures before approving a purchase.
+
+<details>
+<summary><strong>See the solution for five-day delivery</strong></summary>
 
 | Sample order | Lowest unit prices | Lowest delivered cost |
 | :--- | ---: | ---: |
@@ -17,6 +22,8 @@ The private pilot compares a combined CSV of supplier quotes. It flags unavailab
 | **Total** | **$658** | **$623** |
 
 *Illustrative CAD figures for three products and three suppliers. Paying $20 more for goods reduced freight by $55. Actual results depend on the quotes.*
+
+</details>
 
 ### Confidential quotes stay with your team
 
