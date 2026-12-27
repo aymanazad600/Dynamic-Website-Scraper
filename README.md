@@ -35,15 +35,13 @@ The tool replaces each supplier’s name with a code. When the same code appears
 
 *The review copy still shows prices. Keep the list that connects codes to names with the buyer.*
 
-## 3. Will the gloves arrive on time?
+## 3. When should we order the gloves?
 
-A warehouse needs gloves in less than three days. The supplier is nearby, but stock is low. **How often did similar orders arrive late?**
+A warehouse needs gloves by Friday. The supplier is nearby but has few gloves left. **Would ordering on Tuesday instead of Wednesday make a difference?**
 
-Follow one order through a file of 10,000 fictional deliveries. Lock a copy of the file, hide identifying details and try a longer deadline. Each dot in the result represents one delivery out of 100.
+[![Try the delivery demo. Compare ordering on Wednesday with ordering one day earlier.](Screenshots/gloves.svg)](https://aymanazad600.github.io/Dynamic-Website-Scraper/privacy/)
 
-[![Try the data demo. Encrypt a copy of 10,000 fictional orders, mask records and estimate delivery delays locally.](Screenshots/demo-privacy.png)](https://aymanazad600.github.io/Dynamic-Website-Scraper/privacy/)
-
-The estimate uses only the time available, travel distance and stock level. Your browser does the calculation without sending order data to an external AI service.
+The demo looks through 10,000 fictional orders to find similar deliveries. It compares delivery times without using names, addresses or prices. You can also see which details were removed and try locking a copy of the file in your browser.
 
 ---
 
@@ -57,7 +55,7 @@ The private tool runs offline on your computer. It checks stock, minimum order s
 
 Tell me what you buy and how you compare quotes today. Please leave supplier names, prices and files out of your message.
 
-*The private trial covers quote comparison and masking. File encryption and delivery estimates are separate demonstrations using fictional records.*
+*The private trial covers quote comparison and masking. File encryption and the delivery comparison are separate demonstrations using fictional records.*
 
 ---
 
