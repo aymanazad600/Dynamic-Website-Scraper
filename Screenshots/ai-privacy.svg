@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340" font-family="Segoe UI,Arial,sans-serif">
+<rect width="1100" height="340" fill="#123448"/>
+<g fill="#a6f2d5" font-weight="bold"><text x="32" y="62" font-size="16" letter-spacing="2">03   /   DATA PRIVACY</text><rect x="32" y="232" width="268" height="56" rx="9"/></g>
+<g font-size="34" font-weight="bold" fill="#fff"><text x="32" y="128">What does the</text><text x="32" y="172">AI actually see?</text></g>
+<text x="52" y="268" font-size="21" font-weight="bold" fill="#123448">Try the privacy demo →</text>
+<rect x="353" y="32" width="720" height="276" rx="10" fill="white"/>
+<rect x="593" y="32" width="240" height="276" fill="#eff5ff"/><rect x="833" y="32" width="240" height="276" rx="10" fill="#def7ee"/>
+<text x="372" y="63" font-size="21" font-weight="700" fill="#153449">Original order</text><text x="612" y="63" font-size="21" font-weight="700" fill="#153449">Masked copy</text><text x="852" y="63" font-size="21" font-weight="700" fill="#005949">What the AI sees</text>
+<text x="372" y="108" font-size="21" font-weight="400" fill="#153449">Maple Bay Supply</text><text x="612" y="108" font-size="21" font-weight="400" fill="#153449">S-001</text><text x="852" y="108" font-size="21" font-weight="400" fill="#005949">Excluded</text>
+<text x="372" y="153" font-size="21" font-weight="400" fill="#153449">$84.42 per unit</text><text x="612" y="153" font-size="21" font-weight="400" fill="#153449">Removed</text><text x="852" y="153" font-size="21" font-weight="400" fill="#005949">Excluded</text>
+<text x="372" y="198" font-size="21" font-weight="400" fill="#153449">Under 3 days</text><text x="612" y="198" font-size="21" font-weight="400" fill="#153449">Under 3 days</text><text x="852" y="198" font-size="21" font-weight="700" fill="#005949">Under 3 days</text>
+<text x="372" y="243" font-size="21" font-weight="400" fill="#153449">Nearby</text><text x="612" y="243" font-size="21" font-weight="400" fill="#153449">Nearby</text><text x="852" y="243" font-size="21" font-weight="700" fill="#005949">Nearby</text>
+<text x="372" y="288" font-size="21" font-weight="400" fill="#153449">Low stock</text><text x="612" y="288" font-size="21" font-weight="400" fill="#153449">Low stock</text><text x="852" y="288" font-size="21" font-weight="700" fill="#005949">Low stock</text></svg>
