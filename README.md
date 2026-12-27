@@ -1,49 +1,74 @@
-# Kaggle dataset selector
+# Dataset selector and supplier quote review
 
-**Two bank churn datasets scored 9 out of 10. One used `churn` for the outcome. The other used `Exited`.** I built a Python tool that brings the file structure, source and possible target column into one Excel workbook so I can compare datasets before writing an analysis.
+**The cheapest item can make the order more expensive.** In a sample order, choosing the lowest unit prices cost **CAD $658** after delivery. Comparing suppliers across the whole order brought it to **$623**.
 
-[Example workbook](output/kaggle_dataset_selector.xlsx) · [Python source](agent.py)
+[Try the public dataset selector](https://aymanazad600.github.io/Dynamic-Website-Scraper/) &nbsp; · &nbsp; [Request a private supplier trial](https://www.linkedin.com/in/ayman-azad-analytics/)
 
-## The search
+## For purchasing teams
 
-Several results for “Bank Customer Churn Dataset” shared the same title. A title alone gave me no way to tell whether my analysis could use the same columns.
+Does a cheaper quote still work once you include freight, stock and delivery dates?
 
-![Kaggle results for bank customer churn, with similar dataset titles from different authors.](Screenshots/Search%20Page%20Bank%20Customer%20Churn%20Dataset.png)
+The private pilot compares a combined CSV of supplier quotes. It flags unavailable items, checks minimum quantities and adds shipping once per supplier. Buyers can review the proposed order and export the figures before approving a purchase.
 
-*Figure 1. The search page identifies authors and download counts. The file headers answer a different question.*
+| Sample order | Lowest unit prices | Lowest delivered cost |
+| :--- | ---: | ---: |
+| Goods | $578 | $598 |
+| Freight | $80 | $25 |
+| **Total** | **$658** | **$623** |
+
+*Illustrative CAD figures for three products and three suppliers. Paying $20 more for goods reduced freight by $55. Actual results depend on the quotes.*
+
+### Confidential quotes stay with your team
+
+The private tools run offline in your browser. They use local calculations with **no AI service, account or file upload**. An optional tool replaces supplier and product names with codes and drops extra columns. Prices remain visible. Keep the lookup and exports in approved storage.
+
+**Interested in a trial?** [Message Ayman Azad on LinkedIn](https://www.linkedin.com/in/ayman-azad-analytics/) with your purchasing question. We can start with fictional quotes. Please keep confidential files out of messages and GitHub issues.
 
 ## The comparison
 
-Playwright reads the visible results. The Kaggle API fills in available metadata and can supply results if the page returns none. With downloads enabled, the tool checks file headers and suggests a target column.
+### How I used the public selector
 
-![Excel output showing candidate datasets, links, authors, download counts and column names.](Screenshots/Excel%20Output.png)
+**20 Kaggle datasets. One exact match.** All 20 originally scored 9/10. Only result 19 listed the four field names I needed for my [bank churn analysis](https://github.com/aymanazad600/bank-customer-churn-risk-analysis).
 
-*Figure 2. The saved workbook contains 20 results. The table below compares the first two entries.*
+| Search result | Departure field | What I found |
+| :--- | :--- | :--- |
+| 1 · Gaurav Topre | `churn` | Different names and no complaint count |
+| 2 · Saurabh Badole | `Exited` | Product count present, complaint count missing |
+| 19 · Sandile Desmond Mfazi | `Churn Flag` | All four names matched |
 
-| Source | Columns | Suggested target | Fit score |
-| :--- | ---: | :--- | ---: |
-| Gaurav Topre | 12 | `churn` | 9/10 |
-| Saurabh Badole | 14 | `Exited` | 9/10 |
+I verified the [source file](https://www.kaggle.com/datasets/sandiledesmondmfazi/bank-customer-churn) against the cleaned bank data. All **115,640 customer IDs** matched on departure status, credit score, product count and complaint count.
 
-The tied scores put both files on the shortlist. The headers showed where my import code would need to change. I still check the source documentation to confirm what each label means and whether the licence permits the intended use.
+[Compare the 20 saved results →](https://aymanazad600.github.io/Dynamic-Website-Scraper/#compare)
 
 <details>
-<summary><strong>Run a search locally</strong></summary>
+<summary><strong>See the original search and Excel output</strong></summary>
 
-From the repository root, use a Python virtual environment and run the following commands.
+![Kaggle search results for bank customer churn](Screenshots/Search%20Page%20Bank%20Customer%20Churn%20Dataset.png)
+
+![Original Excel comparison of search results and file headers](Screenshots/Excel%20Output.png)
+
+The [original workbook](output/kaggle_dataset_selector.xlsx) preserves the first run. It counted 231,280 text lines in result 19. Multiline fields explain the difference. The updated reader counts CSV records.
+
+</details>
+
+<details>
+<summary><strong>Run the public Python selector</strong></summary>
+
+Playwright reads visible Kaggle results. The Kaggle API adds metadata and downloads available files. Use public search terms only. This online tool is separate from the offline supplier pilot.
+
+From a fresh clone, create a Python virtual environment and run the following.
 
 ```bash
 python -m pip install -r requirements.txt
 python -m playwright install chromium
-python agent.py --query "Bank Customer Churn Dataset" --max 10 --no-download
+python -m unittest -v
+python agent.py --query "Bank Customer Churn Dataset" --max 20 --require "Churn Flag,Credit Score,NumOfProducts,NumComplaints"
 ```
 
-This example requests up to ten results and skips dataset downloads. The script writes to `output/kaggle_dataset_selector.xlsx`, replacing the example workbook in your local copy. Save a copy first if you need the original.
+Configure Kaggle credentials locally for downloads. Check dataset permissions first. Keep credentials out of Git. Use `--no-download` for metadata only. Running the script replaces the local example workbook.
 
-- Use `--url` for a Kaggle search URL. Without command-line input, the script reads the first non-comment entry in [urls.txt](urls.txt).
-- For richer metadata, configure Kaggle API credentials locally. Keep credentials outside the repository.
-- Remove `--no-download` only when you want the tool to inspect available dataset files. Results depend on Kaggle access and the current search page.
-- If a search fails, check the metadata notes in the workbook. A file can contain an error row instead of results.
+The [updated selector](agent.py) checks up to eight files per dataset individually. **Exact** means every required name appears in a single file. **Review** means an alternative name needs confirmation. **Missing** means the best readable file lacks a required field. The browser demo uses previously saved headers. Always confirm field meanings and licence terms.
+
 </details>
 
-[Bank churn analysis](https://github.com/aymanazad600/bank-customer-churn-risk-analysis) · [Ayman Azad · All projects](https://github.com/aymanazad600)
+[Back to top ↑](#dataset-selector-and-supplier-quote-review) · [All projects](https://github.com/aymanazad600)
