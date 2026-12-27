@@ -35,13 +35,13 @@ The tool replaces each supplier’s name with a code. When the same code appears
 
 *The review copy still shows prices. Keep the list that connects codes to names with the buyer.*
 
-## 3. When should we order the gloves?
+## 3. What does the AI actually see?
 
-A warehouse needs gloves by Friday. The supplier is nearby but has few gloves left. **Would ordering on Tuesday instead of Wednesday make a difference?**
+Can you use AI to flag possible delays without sharing supplier names or prices? Compare the same order side by side. The buyer keeps the original, a colleague sees a masked copy, and the AI receives **only the time allowed, distance and stock level**.
 
-[![Try the delivery demo. Compare ordering on Wednesday with ordering one day earlier.](Screenshots/gloves.svg)](https://aymanazad600.github.io/Dynamic-Website-Scraper/privacy/)
+[![Try the privacy demo. Compare the original order, masked copy and actual AI inputs.](Screenshots/ai-privacy.svg)](https://aymanazad600.github.io/Dynamic-Website-Scraper/privacy/)
 
-The demo looks through 10,000 fictional orders to find similar deliveries. It compares delivery times without using names, addresses or prices. You can also see which details were removed and try locking a copy of the file in your browser.
+**Try changing the supplier and price.** The AI receives the same three details, so its estimate stays the same. The model learns from 10,000 fictional orders in your browser. No order data goes to an external AI service.
 
 ---
 
@@ -55,7 +55,7 @@ The private tool runs offline on your computer. It checks stock, minimum order s
 
 Tell me what you buy and how you compare quotes today. Please leave supplier names, prices and files out of your message.
 
-*The private trial covers quote comparison and masking. File encryption and the delivery comparison are separate demonstrations using fictional records.*
+*The private trial covers quote comparison and masking. File encryption and the AI example are separate demonstrations using fictional records.*
 
 ---
 
