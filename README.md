@@ -2,11 +2,16 @@
 
 **Can you get a $658 order under a $650 budget?**
 
-Buy paper, tape and labels from three fictional suppliers. Pick a delivery deadline, compare quotes and see how shipping changes the total.
+Pick suppliers for a fictional order, then see how a colleague can check the prices without seeing supplier names.
 
-**[Try the supplier demo →](https://aymanazad600.github.io/Dynamic-Website-Scraper/supplier/)** &nbsp; · &nbsp; [Compare Kaggle datasets](https://aymanazad600.github.io/Dynamic-Website-Scraper/) &nbsp; · &nbsp; [Request a private trial](https://www.linkedin.com/in/ayman-azad-analytics/)
+| Try a demo | What you’ll learn |
+| :--- | :--- |
+| **[Compare supplier quotes](https://aymanazad600.github.io/Dynamic-Website-Scraper/supplier/)** | Change the deadline and budget. See when a higher unit price saves money on shipping. |
+| **[Mask a confidential quote](https://aymanazad600.github.io/Dynamic-Website-Scraper/masking/)** | Compare the original and coded copies. See which details disappear and which numbers stay visible. |
 
-*The demo uses fixed sample quotes. No uploads or sign-in.*
+Choose office supplies, a café opening or a warehouse restock. All examples are fictional. **No sign-in or uploads.**
+
+[Request a private trial](https://www.linkedin.com/in/ayman-azad-analytics/) · [Compare Kaggle datasets](https://aymanazad600.github.io/Dynamic-Website-Scraper/)
 
 ## For purchasing teams
 
